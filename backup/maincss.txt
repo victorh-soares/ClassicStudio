@@ -1,0 +1,249 @@
+/* Importa a fonte para um visual moderno */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+
+/* Estilos Globais e de Fundo */
+:root {
+  --primary-color: #4caf50; /* Verde */
+  --background-color: #121212; /* Preto */
+  --card-background: #1c1c1c; /* Cinza Escuro */
+  --text-color: #ffffff; /* Branco */
+  --text-secondary: #a0a0a0; /* Cinza */
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  padding-bottom: 120px; /* Espaço para o player e a barra de navegação fixos */
+}
+
+/* Estilo do Cabeçalho e Títulos */
+.header h1 {
+  text-align: center;
+  font-size: 1.5rem;
+  margin: 20px 0;
+  color: var(--text-color);
+}
+
+/* Estilo do container principal */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 10px; /* Adiciona 10px de padding nas laterais */
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+/* --- Seções de Listas --- */
+
+.vertical-list-section {
+  padding: 0 10px;
+}
+
+/* Listas de Álbuns e Músicas */
+.list-container {
+  display: flex;
+  gap: 15px;
+}
+
+.horizontal-scroll {
+  overflow-x: auto; /* Permite o scroll horizontal */
+  -webkit-overflow-scrolling: touch; /* Suaviza o scroll em iOS */
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+  display: none; /* Esconde a barra de scroll */
+}
+
+.vertical-list {
+  flex-direction: column;
+}
+
+/* Estilo dos Itens (cards) */
+.list-item {
+  flex-shrink: 0; /* Impede que os itens encolham */
+  background-color: var(--card-background);
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  width: 150px;
+}
+
+.vertical-list .list-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.list-item .cover-image {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.vertical-list .cover-image {
+  width: 60px;
+  height: 60px;
+  margin-right: 15px;
+  margin-bottom: 0;
+}
+
+.item-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.item-artist {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* --- Player Fixo (Sticky Player) --- */
+.sticky-player {
+  position: fixed; /* Fixa o player na tela */
+  bottom: 60px; /* Posição acima da barra de navegação */
+  left: 0;
+  width: 100%;
+  background-color: var(--card-background);
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #333;
+  box-sizing: border-box; /* Garante que padding e borda não aumentem a largura */
+}
+
+.player-details {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.player-details .cover-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+}
+
+/* --- Barra de Navegação Inferior --- */
+.bottom-nav {
+  position: fixed; /* Fixa a barra na tela */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--card-background);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  border-top: 1px solid #333;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+
+.nav-icon {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+/* Estilo para a imagem de capa do álbum principal */
+.album-cover-main {
+  width: 250px; /* Define a largura da imagem */
+  height: 250px; /* Define a altura da imagem */
+  object-fit: cover; /* Garante que a imagem preencha o espaço sem ser distorcida */
+  border-radius: 8px; /* Adiciona bordas arredondadas */
+  margin-bottom: 20px; /* Adiciona espaço abaixo da imagem */
+}
+
+/* Estilos para o container do álbum para centralizar */
+.album-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza horizontalmente */
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+/* Estilo para a página inicial */
+.album-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 50px;
+}
+
+.album-info {
+  margin-top: 20px;
+}
+
+/* Estilo para os botões de navegação */
+.nav-item {
+  color: #a0a0a0;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+}
+
+.nav-item .nav-icon {
+  font-size: 1.8rem;
+}
+
+/* Estilo para o botão "Nossa Play" */
+.album-card-link {
+  display: inline-block;
+  background-color: #4caf50; /* Cor de fundo verde */
+  color: white; /* Cor do texto */
+  text-decoration: none; /* Remove o sublinhado */
+  padding: 12px 25px; /* Espaçamento interno */
+  border-radius: 50px; /* Borda arredondada */
+  font-weight: bold;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.album-card-link:hover {
+  background-color: #45a049; /* Escurece a cor no hover */
+}
+
+/* Estilos para os botões do player */
+.player-controls .control-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 2rem; /* Aumenta o tamanho dos ícones */
+  cursor: pointer;
+  padding: 5px;
+  transition: color 0.3s ease;
+}
+
+.player-controls .control-btn:hover {
+  color: #4caf50; /* Cor ao passar o mouse */
+}
+
+/* Garante que os SVGs dentro dos botões usem a cor do botão */
+.player-controls .control-btn svg {
+  width: 1em; /* Faz o SVG ocupar a largura do font-size */
+  height: 1em; /* Faz o SVG ocupar a altura do font-size */
+  vertical-align: middle; /* Alinha o ícone */
+}
